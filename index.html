@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ricardo Ribeiro | Portifólio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="particulas"></div>
+
+    <nav class="navegacao"> 
+
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+        <ul class="menu" id="menu">
+            <li>
+                <a href="#inicio"  class="menu-link">Inicio</a>
+            </li>
+            <li>
+                <a href="#sobre" class="menu-link">Sobre</a>
+            </li>
+            <li>
+                <a href="#missao" class="menu-link">Missão e Visão</a>
+            </li>
+            <li>
+                <a href="#servicos" class="menu-link">Serviços</a>
+            </li>
+            <li>
+                <a href="#contato" class="menu-link">Contato</a>
+            </li>
+        </ul>
+    </nav>
+
+    <main id="inicio" class="cabecalho">
+            <img src="img/fotos/foto logo.png" class="foto-perfil">
+            <h1>Ricardo Ribeiro</h1>
+            <p class="cabecalho-sub-titulo">Engenharia e Topografia</p>
+    </main>    
+
+    <section id="sobre" class="sobre">
+        <h2 class="sobre-titulo">Sobre Nós</h2>
+        <div class="sobre-caixa">
+            <p class="sobre-paragrafo">
+              Na Ricardo Ribeiro trabalhamos com diversas frentes de atuação e buscamos 
+              excelência na execução de cada projeto. Visando atender plenamente as
+              necessidades de nossos clientes nos destacamos por nossa eficiência e rapidez 
+              na entrega de nossos trabalhos, respeitando os prazos e focando sempre 
+              em resultados positivos.  
+            </p>
+
+         <!--   <img src="img/fotos/projeto-topografia.png" class="img-sobre" > -->
+
+        </div>
+    </section>
+
+    <section id="missao" class="missao">
+        <h2 class="missao-titulo">Missão e Visão</h2>
+            <div class="missao-caixa">
+                <p class="missao-paragrafo">
+                    Nossa <span class="destaque">missão</span> é fornecer soluções excepcionais em projetos, montagem industrial e topografia, superando 
+                    as expectativas dos nossos clientes por meio de excelência, eficiência e um compromisso inabalável com a responsabilidade
+                </p>
+            </div>
+            <div class="visao-caixa">
+                <p class="visao-paragrafo">Nossa <span class="destaque">visão </span> é sermos reconhecidos comolíderes na indústria de topografia eengenharia, impulsionando a inovação e aqualidade em cada projeto que realizamos. 
+                    Buscamos continuamente aperfeiçoarnossas habilidades e tecnologias para criarum impacto positivo duradouro em nossosetor e na comunidade que servimos.</p>
+            </div>
+    </section>
+    
+    <section id="servicos" class="servicos">
+        <h2 class="servicos-titulo">Serviços</h2>
+        <div class="servicos-caixa">
+            
+            <div class="servicos-card">
+                
+                <div class="caixa-texto-servicos">
+                    <h3 class="info-servicos">01</h3>
+                    <p class="paragrafo-servicos">Serviços de Engenharia: Contamos com a expertise de engenheiros especializados em Segurança do Trabalho e Engenharia Civil. 
+                    Oferecemos acompanhamento e execução de obras, garantindo segurança no trabalho 
+                    e qualidade na construção</p>
+                </div>
+            </div>
+
+            <div class="servicos-card">
+                <div class="caixa-texto-servicos">
+                <h3 class="info-servicos">02</h3>
+                <p class="paragrafo-servicos">Especialização na concepção e construção de estruturas metálicas para residências,
+                    comércios e indústrias, assegurando qualidade e durabilidade</p>
+                </div>
+            </div>
+
+            <div class="servicos-card">
+                <div class="caixa-texto-servicos">
+                <h3 class="info-servicos">03</h3>
+                <p class="paragrafo-servicos">Execução de Projetos (Desenhos Técnicos): Transformamos ideias em realidade com desenhos técnicos detalhados e precisos, 
+                    facilitando a implementação de projetos de engenharia e construção.</p>
+                </div>
+                </div>
+
+            </div>
+
+            <div class="servicos-caixa1">
+
+            <div class="servicos-card">
+                <div class="caixa-texto-servicos">
+                <h3 class="info-servicos">04</h3>
+                <p class="paragrafo-servicos">Mapeamento e medição precisa de terrenos 
+                    para apoiar projetos de engenharia e construção</p>
+                </div>
+                </div>
+
+            <div class="servicos-card">
+                <div class="caixa-texto-servicos">
+                <h3 class="info-servicos">05</h3>
+                <p class="paragrafo-servicos">Melhore sua eficiência e organização no
+                    local de trabalho com nossos serviços de consultoria em 5S</p>
+                </div>
+                </div>
+
+            </div>
+        
+    </section>
+
+    <section id="contato" class="contato">
+        <h2 class="contato-titulo">Entre em Contato</h2>
+
+        <form class="form-contato" id="form" onsubmit="enviarWhats(event)">
+
+            <div class="grupo-form">
+                <input placeholder="Nome" class="campo-form" id="nome">
+            </div>
+
+            <div class="grupo-form">
+                <textarea class="campo-form" placeholder="Digite sua Mensagem" rows="6" id="mensagem"></textarea>
+            </div>
+        
+            <button type="submit" class="botao-form">Enviar Whatsapp</button>
+        </form>
+
+
+    </section>
+
+
+    <script>
+
+        function enviarWhats(event) {
+            event.preventDefault()
+
+        const nome = document.getElementById('nome').value;
+        const mensagem = document.getElementById('mensagem').value;
+        const telefone = '5511999999999'
+
+        const texto = `Olá! me chamo ${nome}, ${mensagem}`
+        const msgformatada = encodeURIComponent(texto)
+
+        const url = `https://wa.me/${telefone}?text=${msgformatada}`
+
+        window.open(url, '_blank')
+        
+        }
+
+
+        function toggleMenu() {
+        const menu = document.getElementById('menu');
+        menu.classList.toggle('open');
+    }
+
+    </script>
+</body>
+
+</html>

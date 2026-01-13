@@ -1,0 +1,461 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+:root{
+    --primaria: #FFA500;
+    --secundaria: #FFD700;
+    --escuro:#0f172a;
+    --maisescuro: #0a0f1c;
+    --cinza: #808080;
+    --cinzaescuro: #696969;
+    --cinzaclaro: #DCDCDC;
+    --claro: #e2e8f0; 
+    --vidro: rgba(255, 255, 255, 0.1);
+    --cormenu1:rgb(255, 186, 39);
+    --cormenu2: rgb(255, 193, 57);
+}
+
+body {
+    background-color: var(--cinzaescuro);
+    color: var(--claro);
+}
+ 
+.navegacao {
+    position: fixed;
+    top: 0;
+    background: rgb(120, 120, 120, 0.5);
+    width: 100%;
+    z-index: 100;
+    padding: 1.5rem;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    gap: 3rem;
+}
+.menu-link {
+    text-decoration: none;
+    color: var(--maisescuro);
+    font-weight: 500;
+    position: relative;
+    padding: 0.5rem 0;
+}
+
+.menu-link::after {
+    content:'';
+    height: 2px;
+    width: 0%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: linear-gradient(90deg, var(--cormenu1), var(--cormenu2));
+}
+
+.menu-link:hover::after {
+    width: 100%;
+    transition: width 0.5s ease;
+}
+
+.cabecalho {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.foto-perfil {
+    width: 550px;
+    height: 300px;
+    box-shadow: 0 0 20px rgb(60, 60, 60);
+    border-radius: 0%;
+    border: 4px solid var(--vidro);
+    /*animation: flutuar 5s ease-in-out infinite ; */
+}
+
+h1{
+    font-size: 3.55rem;
+    color: var(--primaria);
+    font-weight: bold;
+    margin: 15px;
+}
+
+.cabecalho-sub-titulo {
+    font-size: 1.5rem;
+    color: var(--claro);
+}
+
+.sobre{
+    padding: 15rem 2rem;
+    /* min-height: 100vh; */
+
+}
+
+.sobre-titulo {
+    font-size: 3rem;
+    color: var(--claro);
+    text-align: center;
+    margin-bottom: 30px;
+}
+.sobre-caixa{
+    padding: 2rem;
+    max-width: 800px;
+    margin: 0 auto;
+    border-radius: 16px;
+    border: 1px solid var(--vidro);
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+ /*.img-sobre {
+    height: 300px;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    gap: 5rem;
+} */
+
+.sobre-paragrafo{
+    text-align: center;
+    font-size: 1rem;
+}
+
+.missao{
+    padding: 10rem 2rem;
+}
+
+.missao-titulo{
+    font-size: 3rem;
+    color: var(--claro);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.missao-paragrafo{
+    text-align: center;
+    font-size: 1rem;
+}
+
+.missao-caixa{
+    padding: 2rem;
+    max-width: 750px;
+    margin: 0 100 30px 100;
+    border-radius: 16px;
+    border: 1px solid var(--vidro);
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.visao-caixa{
+    padding: 2rem;
+    max-width: 850px;
+    /*margin-left: 50rem;*/
+    margin-left: auto;
+    margin-right: 2rem;
+    margin-top: 35px;
+    border-radius: 16px;
+    border: 1px solid var(--vidro);
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.visao-paragrafo{
+    text-align: center;
+    font-size: 1rem;
+}
+
+.destaque {
+    color: var(--primaria);
+    font-weight: bold;
+}
+
+.servicos{
+    padding: 6rem 2rem;
+}
+
+.servicos-titulo{
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+h3{
+    font-size: 30px;
+    color: var(--primaria);
+    font-weight: bold;
+    margin: 15px;
+    margin-top: 5px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.servicos-caixa{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.servicos-caixa1{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 700px;
+    min-height: 200px;
+    margin: 0 auto;
+    margin-top: 30px;
+}
+
+.servicos-card{
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    backdrop-filter: blur(5px);
+    border: 1px solid var(--vidro);
+    overflow: hidden;
+    transition: all 0.5s ease;
+    cursor: pointer;
+}
+
+.servicos-card:hover{
+    box-shadow: 0 0 20px rgb(60, 60, 60);
+    transform: translateY(-10px) scale(1.03);
+}
+
+.info-servicos{
+    margin-bottom: 5px;
+}
+
+.caixa-texto-servicos{
+    padding: 1.5rem;
+}
+
+.paragrafo-servicos{
+    color:  rgba(226, 232, 240, 0.8);
+    line-height: 1.25rem;
+        box-sizing: border-box;
+}
+
+/* .servicos-imagem{
+    height: 200px;
+    width: 100%;
+    object-fit: cover; 
+} */
+
+.contato{
+    padding: 6rem 2rem;
+}
+
+.contato-titulo{
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+}
+
+.form-contato{
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(5px);
+    padding: 2rem;
+    border: 1px solid var(--vidro);
+    border-radius: 16px;
+}
+
+.grupo-form {
+    margin-bottom: 1.5rem;
+}
+
+.campo-form{
+    width: 100%;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    color: var(--claro);
+    border: 1px solid var(--vidro);
+    outline: none;
+}
+
+.campo-form:focus{
+    border-color: var(--primaria);
+    box-shadow: 0 0 20px rgb(60, 60, 60, 0.1);
+}
+
+::placeholder{
+    color: var(--claro);
+}
+
+.botao-form{
+    color: black;
+    background: linear-gradient(90deg, var(--cormenu1), var(--cormenu2) 10%);
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: all 0.5s ease;
+    border: 0;
+}
+
+.botao-form:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px rgb(60, 60, 60);
+}
+
+.particulas{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.5;
+    background: 
+    radial-gradient(circle at 10% 20%, var(--primaria) 0%,  transparent 20%),
+    radial-gradient(circle at 90% 80%, var(--secundaria) 0%, transparent 20%),
+    var(--maisescuro);
+}   
+
+/*@keyframes flutuar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+} */ 
+
+.menu-toggle {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .navegacao {
+        position: fixed; 
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .menu-toggle {
+        display: block;
+        font-size: 2rem;
+        cursor: pointer;
+        margin-left: auto;
+    }
+
+    .menu {
+        display: none;
+        flex-direction: column;
+        gap: 1rem;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 1rem;
+        border-radius: 10px;
+        width: 100%;
+    }
+
+    .menu.open {
+        display: flex;
+    }
+
+    .menu-link {
+        color: var(--escuro);
+        font-weight: bold;
+        width: 100%;
+        padding: 0.5rem 0;
+    }
+}
+
+@media (max-width: 1200px) {
+    .visao-caixa {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .servicos-caixa1 {
+        grid-template-columns: 1fr; /* muda para uma coluna */
+        max-width: 500px;
+    }
+}
+
+@media (max-width: 992px) {
+    .menu {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .foto-perfil {
+        width: 90%;
+        height: auto;
+    }
+
+    .sobre,
+    .missao,
+    .servicos,
+    .contato {
+        padding: 4rem 1rem;
+    }
+
+    .servicos-caixa {
+        grid-template-columns: 1fr;
+    }
+
+    .servicos-caixa1 {
+        grid-template-columns: 1fr;
+    }
+
+    .visao-caixa {
+        margin: 2rem auto 0 auto;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .cabecalho-sub-titulo {
+        font-size: 1.2rem;
+    }
+
+    .servicos-titulo,
+    .contato-titulo,
+    .missao-titulo,
+    .sobre-titulo {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .form-contato {
+        padding: 1.5rem;
+    }
+
+    .campo-form {
+        padding: 0.8rem;
+    }
+
+    .botao-form {
+        padding: 0.8rem 1.5rem;
+    }
+
+    h3 {
+        font-size: 1.5rem;
+    }
+
+    .paragrafo-servicos,
+    .missao-paragrafo,
+    .visao-paragrafo,
+    .sobre-paragrafo {
+        font-size: 0.9rem;
+    }
+}
